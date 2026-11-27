@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Võ Nhật Huy | IC Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050810;
+      --surface: #0A101D;
+      --surface-hover: #0E1729;
+      --border: #1A253A;
+      --cyan: #38BDF8;
+      --cyan-soft: rgba(56, 189, 248, 0.12);
+      --text: #E2E8F0;
+      --muted: #94A3B8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.65;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(5, 8, 16, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      color: #F8FAFC;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--cyan);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.84rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+    }
+
+    .hero-wrap {
+      max-width: 980px;
+      margin: 24px auto 0;
+      padding: 0 20px;
+    }
+
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #060911;
+    }
+
+    .hero-banner video {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .portfolio-hotspot {
+      position: absolute;
+      left: 50%;
+      top: 60.2%;
+      transform: translate(-50%, -50%);
+      width: 15.5%;
+      height: 7.2%;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .sec-header {
+      margin-bottom: 24px;
+    }
+
+    .sec-num {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--cyan);
+      letter-spacing: 1.4px;
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #F8FAFC;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+
+    .about-text strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .spec-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(26, 37, 58, 0.75);
+      font-size: 0.84rem;
+    }
+
+    .spec-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .spec-key {
+      color: var(--muted);
+    }
+
+    .spec-val {
+      color: var(--text);
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: var(--surface-hover);
+    }
+
+    .card-tag {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.74rem;
+      color: var(--cyan);
+      background: var(--cyan-soft);
+      padding: 3px 8px;
+      border-radius: 5px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 1.02rem;
+      color: #F8FAFC;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.89rem;
+      color: var(--muted);
+    }
+
+    .card-link {
+      display: inline-block;
+      margin-top: 16px;
+      color: var(--cyan);
+      text-decoration: none;
+      font-size: 0.84rem;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .contact-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s ease;
+    }
+
+    .contact-item:hover {
+      border-color: var(--cyan);
+    }
+
+    .contact-item small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 2px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 768px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <a href="#" class="brand mono">@huyhocvimach<span>.</span></a>
+      <nav class="nav-links mono">
+        <a href="#about">01. Giới thiệu</a>
+        <a href="#learning">02. Đang học</a>
+        <a href="#projects">03. Bài tập</a>
+        <a href="#contact">04. Liên hệ</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero-wrap">
+    <div class="hero-banner">
+      <video id="heroVideo" src="banner_portfolio_v2.mp4" autoplay loop muted playsinline preload="auto"></video>
+      <a href="#about" class="portfolio-hotspot" title="Xem chi tiết"></a>
+    </div>
+  </div>
+
+  <main>
+    <section id="about">
+      <div class="sec-header">
+        <span class="sec-num mono">01 / GIỚI THIỆU</span>
+        <h2>Thông tin cơ bản</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>Mình là <strong>Võ Nhật Huy</strong>, sinh viên ngành <strong>Công nghệ Kỹ thuật Thiết kế Vi mạch</strong> tại Đại học Công nghệ Kỹ thuật TP.HCM (HCMUTE).</p>
+          <p>Trang này lưu lại các bài thực hành mạch số, code Verilog cơ bản và quá trình làm quen với dòng lệnh trên Ubuntu Linux.</p>
+        </div>
+        <div class="spec-box mono">
+          <div class="spec-row">
+            <span class="spec-key">Trường</span>
+            <span class="spec-val">HCMUTE</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Chuyên ngành</span>
+            <span class="spec-val">IC Design</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Trọng tâm</span>
+            <span class="spec-val">Digital Logic &amp; Verilog</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Môi trường</span>
+            <span class="spec-val">Ubuntu (WSL2) • VS Code</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="learning">
+      <div class="sec-header">
+        <span class="sec-num mono">02 / ĐANG HỌC &amp; CÔNG CỤ</span>
+        <h2>Nền tảng đang xây dựng</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div>
+            <span class="card-tag mono">Digital Logic</span>
+            <h3>Kỹ thuật số &amp; Verilog HDL</h3>
+            <p>Ôn chắc đại số Boole, các cổng logic cơ bản, biến đổi mạch và mô tả phần cứng bằng Verilog.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <span class="card-tag mono">Simulation</span>
+            <h3>Mô phỏng &amp; Dạng sóng</h3>
+            <p>Viết Testbench kiểm tra mạch, xem dạng sóng và luyện thêm bài tập trên HDLBits.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <span class="card-tag mono">Linux &amp; C</span>
+            <h3>Dòng lệnh &amp; Thanh ghi</h3>
+            <p>Thao tác trên terminal Ubuntu, quản lý file với Git/GitHub và lập trình C mức thanh ghi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="sec-header">
+        <span class="sec-num mono">03 / BÀI THỰC HÀNH</span>
+        <h2>Bài tập &amp; Ghi chép</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div>
+            <span class="card-tag mono">Bài 0</span>
+            <h3>Basic Logic Gates</h3>
+            <p>Thực hành các cổng logic cơ bản, viết Testbench kiểm tra và xem dạng sóng tín hiệu.</p>
+          </div>
+          <a href="https://github.com/huyhocvimach/verilog-rtl-learning-/tree/main/bai0_basic_gates" target="_blank" class="card-link mono">Xem thư mục →</a>
+        </div>
+        <div class="card">
+          <div>
+            <span class="card-tag mono">Bài 1</span>
+            <h3>MUX 4-to-1 &amp; Mạch tổ hợp</h3>
+            <p>Làm quen với mạch ghép kênh, mạch giải mã và các bài thực hành mạch số.</p>
+          </div>
+          <a href="https://github.com/huyhocvimach/verilog-rtl-learning-" target="_blank" class="card-link mono">Xem kho bài tập →</a>
+        </div>
+        <div class="card">
+          <div>
+            <span class="card-tag mono">Ghi chép</span>
+            <h3>Hành trình tự học</h3>
+            <p>Tổng hợp các bài thực hành, công cụ đang sử dụng và tiến độ trên GitHub.</p>
+          </div>
+          <a href="https://github.com/huyhocvimach" target="_blank" class="card-link mono">Mở GitHub →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="sec-header">
+        <span class="sec-num mono">04 / LIÊN KẾT</span>
+        <h2>Liên kết</h2>
+      </div>
+      <div class="contact-grid">
+        <a href="https://github.com/huyhocvimach" target="_blank" class="contact-item">
+          <div>
+            <strong>GitHub cá nhân</strong>
+            <small class="mono">@huyhocvimach</small>
+          </div>
+          <span class="mono" style="color: var(--cyan);">↗</span>
+        </a>
+        <a href="https://github.com/huyhocvimach/verilog-rtl-learning-" target="_blank" class="contact-item">
+          <div>
+            <strong>Kho bài tập Verilog</strong>
+            <small class="mono">verilog-rtl-learning-</small>
+          </div>
+          <span class="mono" style="color: var(--cyan);">↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mono">
+    Võ Nhật Huy • HCMUTE
+  </footer>
+
+  <script>
+    const v = document.getElementById('heroVideo');
+    if (v) {
+      v.muted = true;
+      v.play().catch(() => {});
+    }
+  </script>
+
+</body>
+</html>
